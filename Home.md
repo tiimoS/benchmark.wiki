@@ -13,7 +13,7 @@ We propose the following folders:
 * benchmark/src: Contains the source code to our own benchmarking implementation to
 run all tools and collect and summarise the results.
 * tools: For each tool included in the benchmark, there exists a separate folder. The tools’ artefacts and resources will need to be placed there. During the analysis, the tools will create results files in those folders, that will be used by our benchmarking implementation. The tools folder also contains a commonConfig folder containing all shared resources used for the analysis. To run the tools with shared configurations, you have to provide the following resources in the com- monConfig folder:
-– android.jar We used API level 23 for this work. There are, however, good collections for different API levels available online2.
+** android.jar We used API level 23 for this work. There are, however, good collections for different API levels available online2.
 – SourcesAndSinks.txt Text file containing the list of sources and sinks to be checked for data flows during the analysis. We recommend to use the SuSi3 tool to obtain such a list based on the selected android.jar.
 – AndroidCallbacks.txt Text file containing the list of callback methods. We recommend to use an existing list for example the one provided by FlowDroid.
 – apktool.jar We recommend to use the latest version of the Ap- ktool4.
