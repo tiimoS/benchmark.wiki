@@ -4,19 +4,21 @@ This manual will lead you through the project and tool setup and explains how to
 The benchmark can be setup in four steps:
 1. Setup static analysis tools,
 2. run gradle shadowJar to generate build,
-3. Adapt the properties file and change the paths to the tools, 4. Run the tool with java -jar benchmarking.jar
+3. Adapt the properties file and change the paths to the tools, 
+4. Run the tool with java -jar benchmarking.jar
+
 We start with the setup of the tools included in the benchmark—COVERT, FlowDroid, HornDroid, IC3, and IccTA.
 The GitHub page contains the following folders that we used for running the analysis. One can either use our proposed folder structure or adapt the properties file with the modified paths to the required artefacts.
 We propose the following folders:
-• benchmark/src: Contains the source code to our own benchmarking implementation to
+* benchmark/src: Contains the source code to our own benchmarking implementation to
 run all tools and collect and summarise the results.
-• tools: For each tool included in the benchmark, there exists a separate folder. The tools’ artefacts and resources will need to be placed there. During the analysis, the tools will create results files in those folders, that will be used by our benchmarking implementation. The tools folder also contains a commonConfig folder containing all shared resources used for the analysis. To run the tools with shared configurations, you have to provide the following resources in the com- monConfig folder:
+* tools: For each tool included in the benchmark, there exists a separate folder. The tools’ artefacts and resources will need to be placed there. During the analysis, the tools will create results files in those folders, that will be used by our benchmarking implementation. The tools folder also contains a commonConfig folder containing all shared resources used for the analysis. To run the tools with shared configurations, you have to provide the following resources in the com- monConfig folder:
 – android.jar We used API level 23 for this work. There are, however, good collections for different API levels available online2.
 – SourcesAndSinks.txt Text file containing the list of sources and sinks to be checked for data flows during the analysis. We recommend to use the SuSi3 tool to obtain such a list based on the selected android.jar.
 – AndroidCallbacks.txt Text file containing the list of callback methods. We recommend to use an existing list for example the one provided by FlowDroid.
 – apktool.jar We recommend to use the latest version of the Ap- ktool4.
-• results: The summarised and grouped findings from our benchmarking imple- mentation will be stored here; including a summary text file report, a summary csv file report and a csv file showing which tools timed out and which ones completed the analysis.
-• apksToTest: All applications that should be analysed need to be put in this folder.
+* results: The summarised and grouped findings from our benchmarking imple- mentation will be stored here; including a summary text file report, a summary csv file report and a csv file showing which tools timed out and which ones completed the analysis.
+* apksToTest: All applications that should be analysed need to be put in this folder.
 
 # COVERT Setup
 Clone the benchmarking project from GitHub and navigate to the tools/covert
